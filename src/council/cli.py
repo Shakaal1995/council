@@ -66,7 +66,15 @@ def _progress(t) -> None:
     sys.stderr.write(f"  {t.stage:<8} {t.letter:<9} {t.member:<36} {mark} {t.latency_ms / 1000:5.1f}s\n")
 
 
+def _safe_console() -> None:
+    """Windows consoles and CI pipes may not be UTF-8; never crash on a symbol."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _safe_console()
     p = argparse.ArgumentParser(prog="council", description="Multi-model debate with an independent judge")
     p.add_argument("question", nargs="?", help="the question, or - to read stdin")
     p.add_argument("-m", "--member", action="append", default=[], help="provider:model (repeatable)")
