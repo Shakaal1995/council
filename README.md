@@ -70,3 +70,5 @@ A run with 3 members, 1 round, a verifier, a skeptic and a judge makes 9 model c
 28 tests with fake providers. They check that first answers are blind, that cross-examination prompts never contain model names and always exclude the member's own answer, that seeded letter assignment is reproducible, that failed members are tolerated, and they cover rounds, verdict parsing with fallbacks, the agreement metric and the CLI. A local fake server checks the exact requests sent to the Anthropic, OpenAI, Gemini and Ollama APIs.
 
 MIT licensed.
+
+If it settles an argument for you, a star or a follow is appreciated.
