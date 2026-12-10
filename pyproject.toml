@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "council"
+version = "0.1.0"
+description = "Multi-model debate for hard questions: Claude, GPT, Gemini and local models answer blind, cross-examine each other anonymously, and an independent judge decides."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Varun Narang" }]
+keywords = ["llm", "multi-agent", "debate", "ensemble", "claude", "gemini", "openai", "ollama", "reasoning"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Shakaal1995/council"
+
+[project.scripts]
+council = "council.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/council"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 170
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
